@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Ahmedabad – Relocation Guide</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f5f0; color: #2c2c2a; line-height: 1.6; }
+
+  .hero {
+    background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #0d47a1 100%);
+    color: white;
+    padding: 40px 32px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -60px; left: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .hero-tag { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.7; margin-bottom: 8px; }
+  .hero h1 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+  .hero-sub { font-size: 15px; opacity: 0.85; margin-bottom: 20px; }
+  .office-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: inline-block;
+    backdrop-filter: blur(4px);
+  }
+  .office-card .label { font-size: 11px; letter-spacing: 1px; text-transform: uppercase; opacity: 0.7; }
+  .office-card .addr { font-size: 13px; line-height: 1.5; margin-top: 4px; font-weight: 500; }
+
+  .tabs {
+    background: white;
+    border-bottom: 1px solid #e0ddd6;
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .tab {
+    flex: none;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #666;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    border-top: none; border-left: none; border-right: none;
+    background: none;
+  }
+  .tab:hover { color: #1a237e; background: #f8f8ff; }
+  .tab.active { color: #1a237e; border-bottom-color: #1a237e; background: #f0f2ff; }
+
+  .section { display: none; padding: 24px 20px; max-width: 800px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  .section-title {
+    font-size: 20px; font-weight: 700; color: #1a237e;
+    margin-bottom: 6px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-desc { font-size: 14px; color: #666; margin-bottom: 20px; }
+
+  .card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e8e6df;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: box-shadow 0.2s;
+  }
+  .card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+  .card-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+  .card-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .card-title { font-size: 15px; font-weight: 600; color: #1a1a2e; }
+  .card-addr { font-size: 12px; color: #888; margin-top: 2px; }
+  .card-body { font-size: 13px; color: #555; line-height: 1.6; }
+  .badge {
+    display: inline-block;
+    padding: 3px 8px; border-radius: 20px;
+    font-size: 11px; font-weight: 600;
+    margin-top: 6px; margin-right: 4px;
+  }
+  .badge-blue { background: #e8eaf6; color: #3949ab; }
+  .badge-green { background: #e8f5e9; color: #2e7d32; }
+  .badge-amber { background: #fff8e1; color: #f57f17; }
+  .badge-red { background: #fce4ec; color: #c62828; }
+  .badge-teal { background: #e0f7fa; color: #00695c; }
+  .badge-purple { background: #f3e5f5; color: #6a1b9a; }
+
+  .stars { color: #f59e0b; font-size: 12px; }
+  .rating-text { font-size: 12px; color: #888; margin-left: 4px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .transport-row {
+    background: white; border-radius: 12px; border: 1px solid #e8e6df;
+    padding: 14px 16px; margin-bottom: 10px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .transport-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .transport-info { flex: 1; }
+  .transport-name { font-size: 14px; font-weight: 600; color: #1a1a2e; }
+  .transport-desc { font-size: 12px; color: #666; margin-top: 2px; }
+  .transport-tag { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 20px; }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #e8eaf6, #ede7f6);
+    border: 1px solid #c5cae9;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .highlight-box h3 { font-size: 14px; font-weight: 700; color: #283593; margin-bottom: 6px; }
+  .highlight-box p { font-size: 13px; color: #4a4a6a; }
+
+  .map-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; color: #1a237e; text-decoration: none;
+    font-weight: 500; margin-top: 6px;
+  }
+  .map-link:hover { text-decoration: underline; }
+
+  .nearby-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; background: white;
+    border-radius: 10px; border: 1px solid #e8e6df;
+    margin-bottom: 8px;
+  }
+  .nearby-dist {
+    font-size: 13px; font-weight: 700; color: #1a237e;
+    min-width: 60px; text-align: center;
+    background: #e8eaf6; padding: 6px 8px; border-radius: 8px;
+  }
+  .nearby-info .name { font-size: 14px; font-weight: 600; }
+  .nearby-info .type { font-size: 12px; color: #888; }
+
+  .footer-note {
+    background: #1a237e; color: white; padding: 20px 24px;
+    text-align: center; margin-top: 24px;
+  }
+  .footer-note p { font-size: 13px; opacity: 0.85; }
+  .footer-note strong { font-size: 15px; display: block; margin-bottom: 4px; }
+
+  .tip-box {
+    background: #fff8e1; border-left: 4px solid #f59e0b;
+    padding: 12px 16px; border-radius: 0 8px 8px 0;
+    margin: 12px 0;
+    font-size: 13px; color: #5f4700;
+  }
+  .tip-box strong { display: block; margin-bottom: 2px; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="hero-tag">🏙️ Relocation Welcome Pack</div>
+  <h1>Welcome to Ahmedabad!</h1>
+  <p class="hero-sub">India's first UNESCO World Heritage City — vibrant, modern & full of life</p>
+  <div class="office-card">
+    <div class="label">📍 Your Working Location</div>
+    <div class="addr">821B, Kripal Pathshala, Opp. HP Petrol Pump<br>Shivranjani Cross Road, Ahmedabad – 380015</div>
+  </div>
+</div>
+
+<!-- Tabs -->
+<div class="tabs">
+  <button class="tab active" onclick="showTab('attractions')">🏛️ Attractions</button>
+  <button class="tab" onclick="showTab('residential')">🏘️ Residential</button>
+  <button class="tab" onclick="showTab('schools')">🎓 Schools</button>
+  <button class="tab" onclick="showTab('transport')">🚇 Transport</button>
+  <button class="tab" onclick="showTab('restaurants')">🍽️ Restaurants</button>
+  <button class="tab" onclick="showTab('gardens')">🌿 Gardens</button>
+  <button class="tab" onclick="showTab('nearby')">🗺️ Day Trips</button>
+</div>
+
+<!-- ATTRACTIONS -->
+<div class="section active" id="attractions">
+  <div class="section-title">🏛️ Top Attractions</div>
+  <div class="section-desc">Ahmedabad is a UNESCO World Heritage City — here are must-visit spots to explore on weekends.</div>
+
+  <div class="highlight-box">
+    <h3>🏆 UNESCO World Heritage City</h3>
+    <p>Ahmedabad was awarded UNESCO World Heritage City status in 2017 — the first Indian city to receive this honour. Its old walled city, pols, stepwells and Indo-Saracenic architecture are legendary.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e8f5e9">🌊</div>
+      <div>
+        <div class="card-title">Sabarmati Riverfront</div>
+        <div class="card-addr">Ellisbridge, Ahmedabad</div>
+        <div><span class="stars">★★★★★</span><span class="rating-text">4.6 · 12,490 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">A beautifully developed riverfront stretching several km along the Sabarmati River. Perfect for morning walks, cycling, boating, and evening strolls. The 2-level promenade has gardens, open seating, and great city views. <strong>Open 9:30 AM – 9 PM daily.</strong></div>
+    <span class="badge badge-green">Free Entry</span>
+    <span class="badge badge-blue">Cycling Track</span>
+    <span class="badge badge-teal">Boating</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fce4ec">🪜</div>
+      <div>
+        <div class="card-title">Adalaj Stepwell (Vav)</div>
+        <div class="card-addr">Adalaj, ~20 km from office</div>
+        <div><span class="stars">★★★★½</span><span class="rating-text">4.5 · 30,342 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">A 15th-century 5-storey underground masterpiece with intricate stone carvings. The interior is 5–6°C cooler than outside — a natural marvel. One of the most-visited heritage sites in Gujarat. Entry ₹50. <strong>Open 8 AM – 6 PM daily.</strong></div>
+    <span class="badge badge-amber">Heritage Site</span>
+    <span class="badge badge-blue">₹50 Entry</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e8eaf6">🏛️</div>
+      <div>
+        <div class="card-title">Ahmedabad Heritage Walk</div>
+        <div class="card-addr">Old City, Kalupur</div>
+        <div><span class="stars">★★★★½</span><span class="rating-text">4.5 · 246 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">A guided walk through the lanes of Old Ahmedabad — havelis, ancient temples, mosques, pols, and Jama Masjid. The "Mandir se Masjid" walk is iconic. Walk runs 7–10 AM and 8–10 PM. <strong>Only ₹200 per person.</strong></div>
+    <span class="badge badge-purple">Guided Tour</span>
+    <span class="badge badge-amber">Morning & Evening</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fff3e0">🕌</div>
+      <div>
+        <div class="card-title">Bai Harir Sultani Vav</div>
+        <div class="card-addr">Asarwa, Ahmedabad</div>
+        <div><span class="stars">★★★★</span><span class="rating-text">4.4 · 5,379 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">A 1499 CE five-storey underground stepwell with breathtaking stone carvings and a spiral staircase. Often less crowded than Adalaj and equally stunning. Free entry. <strong>Open 10 AM – 6 PM daily.</strong></div>
+    <span class="badge badge-green">Free Entry</span>
+    <span class="badge badge-amber">15th Century</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e0f7fa">🏟️</div>
+      <div>
+        <div class="card-title">Narendra Modi Stadium (Motera)</div>
+        <div class="card-addr">Motera, Sabarmati</div>
+        <div><span class="stars">★★★★★</span><span class="rating-text">4.6 · 25,458 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">The world's largest cricket stadium with a capacity of 132,000! Catch IPL matches or international fixtures here — an electrifying experience. Direct metro connectivity available.</div>
+    <span class="badge badge-blue">World's Largest</span>
+    <span class="badge badge-teal">Metro Connected</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#f3e5f5">🔬</div>
+      <div>
+        <div class="card-title">Gujarat Science City</div>
+        <div class="card-addr">S.G. Highway, Ahmedabad</div>
+      </div>
+    </div>
+    <div class="card-body">A massive science park with IMAX theatre, robotics gallery, energy park, aquatic gallery, and rides. Great for families and kids. One of the largest science centres in Asia.</div>
+    <span class="badge badge-purple">Family Friendly</span>
+    <span class="badge badge-blue">IMAX Theatre</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e8f5e9">🕊️</div>
+      <div>
+        <div class="card-title">Sabarmati Ashram (Gandhi Ashram)</div>
+        <div class="card-addr">Ashram Road, Sabarmati</div>
+      </div>
+    </div>
+    <div class="card-body">The historic residence of Mahatma Gandhi from 1917–1930. A peaceful, deeply moving place with a museum of Gandhi's life and the famous Dandi March starting point. Free entry.</div>
+    <span class="badge badge-green">Free Entry</span>
+    <span class="badge badge-amber">Historical</span>
+  </div>
+</div>
+
+<!-- RESIDENTIAL -->
+<div class="section" id="residential">
+  <div class="section-title">🏘️ Residential Areas</div>
+  <div class="section-desc">Popular neighbourhoods for professionals — each with distinct character, connectivity, and lifestyle.</div>
+
+  <div class="tip-box">
+    <strong>💡 Office Location Context</strong>
+    Your office is at Shivranjani Cross Road (Satellite area). The best residential zones for commuting convenience are Satellite, Bodakdev, Thaltej, and Prahlad Nagar.
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e8eaf6">⭐</div>
+      <div>
+        <div class="card-title">Satellite / Shivranjani Area</div>
+        <div class="card-addr">Closest to office · ~0–3 km</div>
+      </div>
+    </div>
+    <div class="card-body">The most convenient location — walking distance from your office. Well-developed with malls, restaurants, schools, and metro access. Mix of apartments and bungalows. Very safe and family-friendly.</div>
+    <span class="badge badge-green">Walk to Office</span>
+    <span class="badge badge-blue">Metro Access</span>
+    <span class="badge badge-amber">Premium Area</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e0f7fa">🏡</div>
+      <div>
+        <div class="card-title">Bodakdev / Sindhu Bhavan Rd</div>
+        <div class="card-addr">~4–6 km from office</div>
+      </div>
+    </div>
+    <div class="card-body">One of the most upmarket areas in Ahmedabad. Home to IT companies, premium restaurants, and international schools. Excellent infrastructure with Rajpath Club, SG Highway access, and great dining options.</div>
+    <span class="badge badge-purple">Upscale</span>
+    <span class="badge badge-teal">IT Hub</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fff8e1">🌳</div>
+      <div>
+        <div class="card-title">Thaltej / SG Highway</div>
+        <div class="card-addr">~6–8 km from office</div>
+      </div>
+    </div>
+    <div class="card-body">Fast-growing area along SG Highway. Modern housing complexes, malls (Iscon Mega Mall, Ahmedabad One), and good schools. Popular with young professionals. Well-connected by BRTS and road.</div>
+    <span class="badge badge-green">Modern Housing</span>
+    <span class="badge badge-blue">Malls Nearby</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#f3e5f5">🏢</div>
+      <div>
+        <div class="card-title">Prahlad Nagar</div>
+        <div class="card-addr">~4–5 km from office</div>
+      </div>
+    </div>
+    <div class="card-body">A cosmopolitan, modern locality with gated communities, corporate offices, and great connectivity. Very popular among young IT professionals. Has its own BRTS route and easy Ring Road access.</div>
+    <span class="badge badge-blue">BRTS Connected</span>
+    <span class="badge badge-amber">Young Crowd</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e8f5e9">🌿</div>
+      <div>
+        <div class="card-title">Bopal / Shela</div>
+        <div class="card-addr">~12–15 km from office</div>
+      </div>
+    </div>
+    <div class="card-body">Peaceful, green suburb with spacious villas and township projects (Iscon Platinum, Applewoods). Ideal for families seeking larger homes. More affordable than Bodakdev. Good schools available.</div>
+    <span class="badge badge-green">Spacious Homes</span>
+    <span class="badge badge-amber">Family Area</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fce4ec">🌆</div>
+      <div>
+        <div class="card-title">Vastrapur / Ambawadi</div>
+        <div class="card-addr">~3–5 km from office</div>
+      </div>
+    </div>
+    <div class="card-body">Established residential zones close to Vastrapur Lake and IIM Ahmedabad. Good metro connectivity (Vastrapur Metro Station). Mix of old and new apartments with a calm, educated neighbourhood vibe.</div>
+    <span class="badge badge-blue">Metro Access</span>
+    <span class="badge badge-teal">Near IIM-A</span>
+  </div>
+</div>
+
+<!-- SCHOOLS -->
+<div class="section" id="schools">
+  <div class="section-title">🎓 Schools & Education</div>
+  <div class="section-desc">Top schools near your office area (Satellite / Shivranjani / Bodakdev) for families relocating with children.</div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-icon" style="background:#e8eaf6; width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:8px;">🏫</div>
+      <div class="card-title">Satellite School For Children (SSFC)</div>
+      <div class="card-addr">Jodhpur Village Rd, Satellite</div>
+      <div style="margin:4px 0"><span class="stars">★★★★★</span><span class="rating-text">4.7</span></div>
+      <div class="card-body" style="margin-top:6px">Reputed preschool & primary school in the Satellite area. Known for nurturing each child individually with dedicated teachers. Very close to your office.</div>
+      <span class="badge badge-blue">ECC to Primary</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" style="background:#e0f7fa; width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:8px;">🏫</div>
+      <div class="card-title">Bodakdev School For Children</div>
+      <div class="card-addr">Satya Marg, Bodakdev</div>
+      <div style="margin:4px 0"><span class="stars">★★★★★</span><span class="rating-text">4.8</span></div>
+      <div class="card-body" style="margin-top:6px">Highly rated school with excellent early childhood education. Strong focus on child development and holistic learning. Located in the premium Bodakdev area.</div>
+      <span class="badge badge-green">Top Rated</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" style="background:#fff8e1; width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:8px;">🌍</div>
+      <div class="card-title">Ahmedabad International School</div>
+      <div class="card-addr">Bodakdev, Ahmedabad</div>
+      <div class="card-body" style="margin-top:6px">International curriculum school in the heart of Bodakdev. Suitable for children from diverse backgrounds. Mon–Fri 7 AM – 2 PM schedule.</div>
+      <span class="badge badge-purple">International</span>
+    </div>
+
+    <div class="card">
+      <div class="card-icon" style="background:#fce4ec; width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:8px;">🎵</div>
+      <div class="card-title">Nidus Academy of Music & Arts</div>
+      <div class="card-addr">132 Feet Ring Rd, Shivranjani</div>
+      <div style="margin:4px 0"><span class="stars">★★★★★</span><span class="rating-text">4.8</span></div>
+      <div class="card-body" style="margin-top:6px">Excellent music and arts school just near your office. Teaches guitar, drums, keyboards, vocals under Trinity College London. Great for kids and adults alike.</div>
+      <span class="badge badge-amber">Trinity London</span>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>📚 Other Reputed Schools Nearby</strong>
+    CBSE: Delhi Public School (Bopal), Zebar School for Children · ICSE: Anand Niketan, St. Kabir School · IB: Udgam School, Riverside School (founded by Kiran Bir Sethi)
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e8f5e9">🎓</div>
+      <div>
+        <div class="card-title">Higher Education Nearby</div>
+        <div class="card-addr">Ahmedabad has world-class institutions</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <strong>IIM Ahmedabad</strong> — Premier management institute (Vastrapur) · <strong>IIT Gandhinagar</strong> — 30 min away · <strong>CEPT University</strong> — Architecture & planning · <strong>NID</strong> — National Institute of Design · <strong>Gujarat University</strong> — Central university campus
+    </div>
+  </div>
+</div>
+
+<!-- TRANSPORT -->
+<div class="section" id="transport">
+  <div class="section-title">🚇 Transport & Connectivity</div>
+  <div class="section-desc">Ahmedabad has excellent public transport. Your office at Shivranjani is extremely well-connected.</div>
+
+  <div class="highlight-box">
+    <h3>📍 Your Office: Shivranjani Cross Road</h3>
+    <p>Shivranjani is a major junction in Satellite. It has a BRTS station, AMTS bus stop, and the metro station is just 1–2 km away. Auto-rickshaws are always available.</p>
+  </div>
+
+  <div class="transport-row">
+    <div class="transport-icon" style="background:#e8eaf6">🚇</div>
+    <div class="transport-info">
+      <div class="transport-name">Ahmedabad Metro (GMRC)</div>
+      <div class="transport-desc">2 lines covering East–West and North–South corridors. Nearest station: Shivranjani / Nehru Nagar. Clean, AC, affordable — ₹5 to ₹35 per ride. Runs 6 AM to 11 PM.</div>
+    </div>
+    <span class="transport-tag badge-blue badge">Fast & Cool</span>
+  </div>
+
+  <div class="transport-row">
+    <div class="transport-icon" style="background:#e8f5e9">🚌</div>
+    <div class="transport-info">
+      <div class="transport-name">BRTS (Bus Rapid Transit System)</div>
+      <div class="transport-desc">Dedicated bus lanes across the city. Shivranjani is a major BRTS hub connecting you to most parts of Ahmedabad. Very affordable — ₹5 to ₹20 per ride. Runs frequently.</div>
+    </div>
+    <span class="transport-tag badge-green badge">Budget</span>
+  </div>
+
+  <div class="transport-row">
+    <div class="transport-icon" style="background:#fff8e1">🚎</div>
+    <div class="transport-info">
+      <div class="transport-name">AMTS (City Bus)</div>
+      <div class="transport-desc">Ahmedabad Municipal Transport Service covers wider city routes including areas not on BRTS. Good for neighbourhood connectivity. Runs from ~5:30 AM to 10 PM.</div>
+    </div>
+    <span class="transport-tag badge-amber badge">City-wide</span>
+  </div>
+
+  <div class="transport-row">
+    <div class="transport-icon" style="background:#fce4ec">🚂</div>
+    <div class="transport-info">
+      <div class="transport-name">Ahmedabad Junction (Kalupur)</div>
+      <div class="transport-desc">Main railway station — one of the busiest in Gujarat. 12 platforms, connects to Mumbai, Delhi, Kolkata and all major cities. ~10 km from office. Metro connected.</div>
+    </div>
+    <span class="transport-tag badge-red badge">Intercity</span>
+  </div>
+
+  <div class="transport-row">
+    <div class="transport-icon" style="background:#f3e5f5">✈️</div>
+    <div class="transport-info">
+      <div class="transport-name">Sardar Vallabhbhai Patel International Airport</div>
+      <div class="transport-desc">International airport ~12 km from office. Excellent connectivity to all major Indian cities and international routes. Metro extension to airport is planned.</div>
+    </div>
+    <span class="transport-tag badge-purple badge">Flights</span>
+  </div>
+
+  <div class="transport-row">
+    <div class="transport-icon" style="background:#e0f7fa">🛺</div>
+    <div class="transport-info">
+      <div class="transport-name">Auto-Rickshaw & App Cabs</div>
+      <div class="transport-desc">Auto-rickshaws are ubiquitous and affordable. Rapido, Ola, and Uber operate widely. Good for last-mile connectivity from metro or BRTS stations.</div>
+    </div>
+    <span class="transport-tag badge-teal badge">Last Mile</span>
+  </div>
+
+  <div class="tip-box">
+    <strong>🔵 Bullet Train Update (2026)</strong>
+    The Mumbai–Ahmedabad High Speed Rail (Bullet Train) project is underway. A new station is being constructed near Ahmedabad Junction — further boosting connectivity!
+  </div>
+</div>
+
+<!-- RESTAURANTS -->
+<div class="section" id="restaurants">
+  <div class="section-title">🍽️ Restaurants & Dining</div>
+  <div class="section-desc">Ahmedabad is a food lover's paradise — especially for pure vegetarian cuisine. Here are the must-try spots.</div>
+
+  <div class="tip-box">
+    <strong>🌿 Note on Ahmedabad's Food Scene</strong>
+    Ahmedabad is largely vegetarian — most restaurants serve only pure veg food. The city is famous for Gujarati thali, street food (Manek Chowk night market), and a thriving café culture.
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e8f5e9">🌟</div>
+      <div>
+        <div class="card-title">Agashiye</div>
+        <div class="card-addr">House of MG, Lal Darwaja (Old City)</div>
+        <div><span class="stars">★★★★★</span><span class="rating-text">4.6 · 6,074 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">Iconic rooftop Gujarati thali restaurant atop a heritage haveli. Considered one of the finest dining experiences in Gujarat — silver/kansa utensils, unlimited thali, beautiful heritage ambience. A must-visit for guests.</div>
+    <span class="badge badge-amber">Heritage Dining</span>
+    <span class="badge badge-purple">Premium ₹₹₹₹</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fff8e1">🍛</div>
+      <div>
+        <div class="card-title">Under The Neem Trees</div>
+        <div class="card-addr">Rajpath Rangoli Rd, Bodakdev</div>
+        <div><span class="stars">★★★★½</span><span class="rating-text">4.5 · 7,446 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">Beautiful open-air restaurant with live music, live bhel counter, and diverse Indian thalis inspired by different states. Open kitchen, lush setting under neem trees. Great for team outings.</div>
+    <span class="badge badge-green">Open Air</span>
+    <span class="badge badge-blue">Live Music</span>
+    <span class="badge badge-amber">₹₹₹</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e8eaf6">🌍</div>
+      <div>
+        <div class="card-title">650 – The Global Kitchen</div>
+        <div class="card-addr">Rajivnagar, Ahmedabad</div>
+        <div><span class="stars">★★★★</span><span class="rating-text">4.4 · 5,631 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">One of Ahmedabad's most popular vegetarian fine-dining spots with a global menu — Punjabi, Continental, Mexican, Italian and more. Beautiful interiors with vintage wooden décor. Perfect for client dinners.</div>
+    <span class="badge badge-purple">Fine Dining</span>
+    <span class="badge badge-teal">Global Cuisine</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#f3e5f5">🌿</div>
+      <div>
+        <div class="card-title">Banjara – Gourmet Dining</div>
+        <div class="card-addr">Sindhu Bhavan Marg, Bodakdev</div>
+        <div><span class="stars">★★★★</span><span class="rating-text">4.4 · 3,613 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">Premium gourmet vegetarian restaurant with beautiful indoor and outdoor seating. Live music on weekends, fairy lights, extensive menu. Great for special occasions and team dinners.</div>
+    <span class="badge badge-amber">Weekend Live Music</span>
+    <span class="badge badge-purple">₹₹₹₹</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e0f7fa">☕</div>
+      <div>
+        <div class="card-title">The Green House</div>
+        <div class="card-addr">House of MG, Lal Darwaja</div>
+        <div><span class="stars">★★★★</span><span class="rating-text">4.3 · 1,809 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">Charming café-style restaurant in a heritage property. Famous for breakfast, chai, puris, pav bhaji, dabeli, and regional snacks. Relaxed, nostalgic vibe. Opens from 7 AM — great for morning meetings.</div>
+    <span class="badge badge-green">Breakfast</span>
+    <span class="badge badge-blue">Heritage Property</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fce4ec">🌙</div>
+      <div>
+        <div class="card-title">Manek Chowk Night Food Market</div>
+        <div class="card-addr">Old City, Ahmedabad</div>
+      </div>
+    </div>
+    <div class="card-body">Ahmedabad's most famous street food destination — transforms into a massive open-air food market after 9 PM. Try: Sev Puri, Dabeli, Falooda, Pav Bhaji, Jalebi. An absolute must-do experience!</div>
+    <span class="badge badge-amber">Street Food</span>
+    <span class="badge badge-green">After 9 PM</span>
+    <span class="badge badge-blue">Budget ₹</span>
+  </div>
+</div>
+
+<!-- GARDENS -->
+<div class="section" id="gardens">
+  <div class="section-title">🌿 Parks & Gardens</div>
+  <div class="section-desc">Green spaces for morning walks, evening relaxation, and weekend outings with family.</div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e8f5e9">🌸</div>
+      <div>
+        <div class="card-title">Sabarmati Riverfront Flower Park</div>
+        <div class="card-addr">Ellisbridge, along the Sabarmati</div>
+        <div><span class="stars">★★★★½</span><span class="rating-text">4.5 · 48,588 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">A stunning flower park along the Sabarmati River. Famous for the annual Ahmedabad Flower Show. Has a Glow Garden with illuminated sculptures at night — lion, giraffe, giant flowers! LED pathways and jungle theme. Open 9 AM – 10 PM.</div>
+    <span class="badge badge-green">Night Glow Garden</span>
+    <span class="badge badge-blue">Annual Flower Show</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#f3e5f5">🪷</div>
+      <div>
+        <div class="card-title">Parimal Garden</div>
+        <div class="card-addr">Ambawadi (near Parimal Metro Station)</div>
+        <div><span class="stars">★★★★</span><span class="rating-text">4.4 · 24,727 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">One of Ahmedabad's most loved gardens — beautiful lotus pond, fountain, curved walking tracks, kids play area, and bougainvillea bridge. Very popular for pre-wedding shoots. Near metro station. Open 6 AM – 10 PM.</div>
+    <span class="badge badge-teal">Metro Adjacent</span>
+    <span class="badge badge-amber">Lotus Pond</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#e0f7fa">🌲</div>
+      <div>
+        <div class="card-title">Symphony Forest Park</div>
+        <div class="card-addr">Off SG Highway, Bodakdev</div>
+        <div><span class="stars">★★★★★</span><span class="rating-text">4.6 · 1,646 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">A peaceful urban forest park with natural trails, ponds, and lush greenery. Minimal noise pollution despite city location. Best in monsoon season. Great for quick treks and peaceful walks.</div>
+    <span class="badge badge-green">Forest Trails</span>
+    <span class="badge badge-blue">Near SG Hwy</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fff8e1">🌿</div>
+      <div>
+        <div class="card-title">One Tree Hill Garden</div>
+        <div class="card-addr">Kankaria, Ahmedabad</div>
+        <div><span class="stars">★★★★</span><span class="rating-text">4.3 · 1,284 reviews</span></div>
+      </div>
+    </div>
+    <div class="card-body">A heritage garden with Dutch graves and diverse plant species. Very affordable entry (₹10). Ideal for morning yoga and meditation sessions. Quiet, shaded, and connected to Kankaria Lake area.</div>
+    <span class="badge badge-amber">Only ₹10 Entry</span>
+    <span class="badge badge-purple">Heritage</span>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:#fce4ec">🏊</div>
+      <div>
+        <div class="card-title">Kankaria Lake & Carnival</div>
+        <div class="card-addr">Maninagar, Ahmedabad</div>
+      </div>
+    </div>
+    <div class="card-body">A large 15th-century circular lake with a carnival, zoo (Kamla Nehru Zoo), balloon rides, toy train, and food stalls. Hugely popular with families, especially children. Evening light shows are spectacular.</div>
+    <span class="badge badge-green">Family Fun</span>
+    <span class="badge badge-blue">Lake Carnival</span>
+    <span class="badge badge-teal">Kids Zone</span>
+  </div>
+</div>
+
+<!-- NEARBY / DAY TRIPS -->
+<div class="section" id="nearby">
+  <div class="section-title">🗺️ Day Trips & Nearby Places</div>
+  <div class="section-desc">Ahmedabad is perfectly located for quick escapes. Here are top day trips and weekend getaways.</div>
+
+  <div class="nearby-item">
+    <div class="nearby-dist">30 min</div>
+    <div class="nearby-info">
+      <div class="name">Gandhinagar – State Capital</div>
+      <div class="type">Akshardham Temple, GIFT City, Adalaj Stepwell · Easy drive or metro</div>
+    </div>
+  </div>
+
+  <div class="nearby-item">
+    <div class="nearby-dist">1 hr</div>
+    <div class="nearby-info">
+      <div class="name">Modhera Sun Temple</div>
+      <div class="type">UNESCO tentative list · 11th century masterpiece · ₹35 entry</div>
+    </div>
+  </div>
+
+  <div class="nearby-item">
+    <div class="nearby-dist">1 hr</div>
+    <div class="nearby-info">
+      <div class="name">Rani Ki Vav, Patan</div>
+      <div class="type">UNESCO World Heritage stepwell · Featured on ₹100 note · Stunning</div>
+    </div>
+  </div>
+
+  <div class="nearby-item">
+    <div class="nearby-dist">1.5 hrs</div>
+    <div class="nearby-info">
+      <div class="name">Vadodara (Baroda)</div>
+      <div class="type">Laxmi Vilas Palace, Sayaji Baug, Kirti Mandir · Full day trip</div>
+    </div>
+  </div>
+
+  <div class="nearby-item">
+    <div class="nearby-dist">2 hrs</div>
+    <div class="nearby-info">
+      <div class="name">Statue of Unity, Kevadia</div>
+      <div class="type">World's tallest statue (182m) · Valley of Flowers, Tent City</div>
+    </div>
+  </div>
+
+  <div class="nearby-item">
+    <div class="nearby-dist">3 hrs</div>
+    <div class="nearby-info">
+      <div class="name">Saputara Hill Station</div>
+      <div class="type">Gujarat's only hill station · Valsad district · Scenic & cool</div>
+    </div>
+  </div>
+
+  <div class="nearby-item">
+    <div class="nearby-dist">4 hrs</div>
+    <div class="nearby-info">
+      <div class="name">Sasan Gir National Park</div>
+      <div class="type">Only habitat of Asiatic Lions in the world · Must-do safari</div>
+    </div>
+  </div>
+
+  <div class="nearby-item">
+    <div class="nearby-dist">5 hrs</div>
+    <div class="nearby-info">
+      <div class="name">Dwarka & Somnath</div>
+      <div class="type">Sacred temples on the Arabian Sea coast · 2-day recommended</div>
+    </div>
+  </div>
+
+  <div class="nearby-item">
+    <div class="nearby-dist">5 hrs</div>
+    <div class="nearby-info">
+      <div class="name">Rann of Kutch</div>
+      <div class="type">World's largest salt desert · Rann Utsav festival (Oct–Feb) · Spectacular</div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <strong>🚌 Getting Around for Day Trips</strong>
+    Gujarat State Road Transport (GSRTC) buses are excellent and affordable. For flexibility, Pikniks Travels and Gujarat Adventure Club (both based in Ahmedabad) offer well-reviewed organised tours.
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer-note">
+  <strong>📍 We're here to help you settle in!</strong>
+  <p>821B, Kripal Pathshala, Opp. HP Petrol Pump, Shivranjani Cross Road, Ahmedabad – 380015<br>
+  Questions about relocation? Reach out to us before your joining date.</p>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
